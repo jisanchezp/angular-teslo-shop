@@ -1,0 +1,28 @@
+@if (productResource.isLoading()){
+  <div class="flex justify-center items-center h-screen">
+    <span class="loading loading-ball loading-lg"></span>
+  </div>
+}
+
+@if (productResource.error()) {
+  <div class="flex justify-center items-center h-screen">
+    <span class="text-accent">{{ productResource.error() }}</span>
+  </div>
+}
+
+@if (productResource.hasValue())
+{
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <product-carrousel [images]="productResource.value().images" />
+    <div>
+      <h2 class="text-2xl font-bold font-montserrat-alter">
+        {{ productResource.value().title }}
+      </h2>
+      <div class="divider"></div>
+      <p>
+        {{ productResource.value().description }}
+      </p>
+    </div>
+  </div>
+}
+

@@ -1,0 +1,26 @@
+<h1 class="text-3xl font-bold font-montserrat-alter">All products</h1>
+<h2 class="text-xl font-josefin-sans">Fulfilling your clothing desires since 2026.</h2>
+
+@if (productResource.hasValue()){
+  <pagination [pages]="productResource.value().pages" [currentPage]="paginationState.currentPage()"/>
+}
+@else {
+  <pagination />
+}
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-2 gap-2">
+  @if (productResource.error()){
+    <p>Error</p>
+  }
+
+  @if (productResource.isLoading()){
+    <p>Loading...</p>
+  }
+
+  @if (productResource.hasValue()){
+    @for (product of productResource.value().products; track product.id) {
+      <product-card
+        [product]="product" />
+    }
+  }
+</div>
