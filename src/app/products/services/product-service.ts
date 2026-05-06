@@ -3,7 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { User } from '@auth/interfaces/user';
 import { Gender, Product, ProductResponse } from '@products/interfaces/product';
 import { catchError, forkJoin, map, Observable, switchMap, of, tap, throwError } from 'rxjs';
-import { environment } from 'src/environments/environment.development';
+import { environment } from 'src/environments/environment';
 
 const baseUrl = environment.api.baseUrl;
 const productsEndpoint = environment.api.products;
